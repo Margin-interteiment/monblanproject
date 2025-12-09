@@ -1,0 +1,771 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+.header {
+    position: relative;
+    height: 180px;
+    overflow: visible;
+}
+
+.wave-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    z-index: 1;
+}
+
+.wave-image {
+    margin-top: -91px;
+    margin-left: -5px;
+}
+
+.logo {
+    position: absolute;
+    margin-top: 13px;
+    margin-left: 422px;
+    z-index: 2;
+    width: 120px;
+    height: 120px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    position: relative;
+    z-index: 10;
+}
+
+
+.profile-section {
+    margin-bottom: 30px;
+    padding-left: 481px;
+    margin-top: -80px;
+}
+
+.profile-name {
+    font-size: 28px;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 10px;
+    display: inline-block;
+    margin-right: 15px;
+    position: relative;
+    top: -51px;
+}
+
+.start-date-btn {
+    background-color: transparent;
+    border: 1px solid #5fb4a2;
+    color: #5fb4a2;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    top: -56px;
+    position: relative;
+}
+
+.start-date-btn:hover {
+    background-color: #5fb4a2;
+    color: white;
+}
+
+.profile-stats {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+    top: -52px;
+    position: relative;
+}
+
+.profile-stats .stat {
+    font-size: 14px;
+    color: #000;
+}
+
+.profile-stats .stat strong {
+    color: #333;
+    font-weight: 600;
+}
+
+
+.filters-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-left: 200px;
+}
+
+.date-filters {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    left: 282px;
+    bottom: 73px;
+}
+
+.date-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-input-group label {
+    font-size: 14px;
+    color: #000;
+    font-weight: 500;
+}
+
+.date-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    gap: 8px;
+}
+
+.date-input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    width: 100px;
+    background: transparent;
+}
+
+.date-input::placeholder {
+    color: #999;
+}
+
+.clear-date {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    line-height: 1;
+}
+
+.clear-date:hover {
+    color: #666;
+}
+
+.calendar-icon {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+
+.view-toggles {
+    display: flex;
+    gap: 5px;
+}
+
+.view-toggle {
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.view-toggle:hover {
+    color: #5fb4a2;
+}
+
+.view-toggle.active {
+    color: #5fb4a2;
+}
+
+
+.posts-container {
+    display: grid;
+    gap: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.posts-container.grid-view {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.posts-container.grid-view .post-card {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    animation: fadeIn 0.4s ease;
+}
+
+.posts-container.grid-view .post-image {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.posts-container.grid-view .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.posts-container.grid-view .post-card:hover .post-image img {
+    transform: scale(1.05);
+}
+
+.posts-container.grid-view .post-info {
+    padding: 15px 5px;
+}
+
+.posts-container.grid-view .post-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.posts-container.grid-view .post-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+
+.posts-container.list-view {
+    grid-template-columns: 1fr;
+}
+
+.posts-container.list-view .post-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: transparent;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    animation: slideIn 0.4s ease;
+}
+
+.posts-container.list-view .post-image {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-right: 20px;
+}
+
+.posts-container.list-view .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.posts-container.list-view .post-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 40px;
+}
+
+.posts-container.list-view .post-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 100px;
+}
+
+.posts-container.list-view .post-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 80px;
+}
+
+.posts-container.list-view .post-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-left: auto;
+}
+
+
+.post-date-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.post-date {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+}
+
+.stat-item {
+    font-size: 13px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.heart-icon {
+    color: #333;
+}
+
+.comment-icon {
+    font-size: 12px;
+}
+
+.icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+}
+
+.post-footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.upload-type {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+}
+
+.upload-date {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+}
+
+
+.load-more-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.load-more-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #666;
+    padding: 12px 40px;
+    border-radius: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    border-color: #5fb4a2;
+    color: #5fb4a2;
+}
+
+
+.decorative-blob {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    margin-right: -80px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.decorative-invisible::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 420px;
+    margin-top: -241px;
+    margin-left: 1px;
+    left: 0;
+    z-index: 2;
+    background-color: #fff;
+    opacity: 0.6;
+}
+
+.decorative-blob img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+.flatpickr-calendar {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.flatpickr-day.selected {
+    background: #5fb4a2;
+    border-color: #5fb4a2;
+}
+
+.flatpickr-day:hover {
+    background: #e8f5f2;
+}
+
+
+@media (max-width: 1200px) {
+    .profile-section {
+        padding-left: 350px;
+    }
+
+    .date-filters {
+        left: 150px;
+    }
+
+    .logo {
+        margin-left: 300px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .posts-container.grid-view {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .profile-section {
+        padding-left: 250px;
+    }
+
+    .profile-name {
+        top: -30px;
+    }
+
+    .start-date-btn {
+        top: -35px;
+    }
+
+    .profile-stats {
+        top: -30px;
+    }
+
+    .date-filters {
+        left: 50px;
+        bottom: 50px;
+    }
+
+    .logo {
+        margin-left: 200px;
+        width: 100px;
+        height: 100px;
+    }
+
+    .view-toggles {
+        position: relative;
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: 150px;
+    }
+
+    .wave-bg {
+        width: 100%;
+    }
+
+    .wave-image {
+        margin-top: -50px;
+        margin-left: 0;
+    }
+
+    .logo {
+        margin-left: 20px;
+        margin-top: 20px;
+        width: 80px;
+        height: 80px;
+    }
+
+    .main-content {
+        padding: 0 15px 40px;
+    }
+
+    .profile-section {
+        padding-left: 120px;
+        margin-top: -40px;
+    }
+
+    .profile-name {
+        font-size: 22px;
+        top: 0;
+    }
+
+    .start-date-btn {
+        top: 0;
+        padding: 4px 12px;
+        font-size: 11px;
+    }
+
+    .profile-stats {
+        top: 0;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .filters-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .date-filters {
+        position: static;
+        left: 0;
+        bottom: 0;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .date-input-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .date-input-group label {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    .date-input-wrapper {
+        width: 100%;
+        padding: 10px 15px;
+    }
+
+    .date-input {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .view-toggles {
+        position: static;
+        align-self: flex-end;
+    }
+
+    .posts-container {
+        gap: 15px;
+    }
+
+    .posts-container.grid-view {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .posts-container.grid-view .post-info {
+        padding: 10px 5px;
+    }
+
+    .posts-container.list-view .post-card {
+        padding: 8px 0;
+    }
+
+    .posts-container.list-view .post-image {
+        width: 60px;
+        height: 60px;
+        margin-right: 15px;
+    }
+
+    .posts-container.list-view .post-info {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .post-date-label {
+        font-size: 12px;
+    }
+
+    .post-date {
+        font-size: 11px;
+    }
+
+    .stat-item {
+        font-size: 11px;
+    }
+
+    .icon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .post-footer {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .upload-type,
+    .upload-date {
+        font-size: 11px;
+    }
+
+    .load-more-btn {
+        padding: 10px 30px;
+        font-size: 11px;
+    }
+
+    .decorative-blob {
+        width: 150px;
+        margin-right: -50px;
+    }
+
+    .decorative-invisible::after {
+        height: 300px;
+        margin-top: -180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header {
+        height: 120px;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+        margin-top: 15px;
+    }
+
+    .profile-section {
+        padding-left: 80px;
+        margin-top: -30px;
+    }
+
+    .profile-name {
+        font-size: 18px;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .start-date-btn {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .profile-stats {
+        gap: 8px;
+    }
+
+    .profile-stats .stat {
+        font-size: 12px;
+    }
+
+    .posts-container.grid-view {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .posts-container.grid-view .post-meta {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .posts-container.grid-view .post-stats {
+        gap: 10px;
+    }
+
+    .posts-container.list-view .post-card {
+        flex-wrap: wrap;
+    }
+
+    .posts-container.list-view .post-info {
+        width: 100%;
+        margin-top: 10px;
+        gap: 10px;
+    }
+
+    .decorative-blob {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-section {
+        padding-left: 15px;
+        margin-top: 10px;
+    }
+
+    .logo {
+        position: relative;
+        margin-left: 15px;
+        margin-bottom: 10px;
+    }
+
+    .posts-container.grid-view {
+        grid-template-columns: 1fr;
+    }
+
+    .date-input-group label {
+        font-size: 12px;
+    }
+
+    .date-input {
+        font-size: 12px;
+        width: 80px;
+    }
+}

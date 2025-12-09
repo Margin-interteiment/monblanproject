@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monblanproject</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="decorative-invisible">
+
+        </div>
+        <div class="wave-bg">
+            <img src="images/wave1.png" alt="Wave background" class="wave-image">
+        </div>
+        <div class="logo">
+            <img src="images/logo.svg" alt="Monblanproject Logo">
+        </div>
+    </header>
+
+
+    <main class="main-content">
+        <section class="profile-section">
+            <h1 class="profile-name">monblanproject</h1>
+            <button class="start-date-btn">Start on 17-02-2016</button>
+
+            <div class="profile-stats">
+                <span class="stat"><strong>870</strong> posts</span>
+                <span class="stat"><strong>11,787</strong> followers</span>
+                <span class="stat"><strong>112</strong> following</span>
+            </div>
+        </section>
+
+
+        <section class="filters-section">
+            <div class="date-filters">
+                <div class="date-input-group">
+                    <label>Date</label>
+                    <div class="date-input-wrapper">
+                        <input type="text" id="date-from" placeholder="from" class="date-input">
+                        <button class="clear-date" data-target="date-from">&times;</button>
+                        <img src="images/calendar.svg" alt="calendar" class="calendar-icon">
+                    </div>
+                </div>
+                <div class="date-input-group">
+                    <div class="date-input-wrapper">
+                        <input type="text" id="date-to" placeholder="09_08_2016" class="date-input">
+                        <button class="clear-date" data-target="date-to">&times;</button>
+                        <img src="images/calendar.svg" alt="calendar" class="calendar-icon">
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-toggles">
+                <button class="view-toggle grid-toggle active" id="grid-view-btn" title="Grid view">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <rect x="1" y="1" width="7" height="7" rx="1" />
+                        <rect x="12" y="1" width="7" height="7" rx="1" />
+                        <rect x="1" y="12" width="7" height="7" rx="1" />
+                        <rect x="12" y="12" width="7" height="7" rx="1" />
+                    </svg>
+                </button>
+                <button class="view-toggle list-toggle" id="list-view-btn" title="List view">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <rect x="1" y="2" width="18" height="3" rx="1" />
+                        <rect x="1" y="8" width="18" height="3" rx="1" />
+                        <rect x="1" y="14" width="18" height="3" rx="1" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <section class="posts-container grid-view" id="posts-container">
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo1.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo2.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo3.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo4.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo5.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo6.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo7.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-image">
+                    <img src="images/photo1.png" alt="Post image">
+                </div>
+                <div class="post-info">
+                    <div class="post-meta">
+                        <span class="post-date-label">Today</span>
+                        <span class="post-date">9-08-2016</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 128</span>
+                        <span class="stat-item"><img src="images/heart.svg" alt="heart" class="icon"> 67</span>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 31</span>
+                        <span class="stat-item"><img src="images/comment.svg" alt="comment" class="icon"> 22</span>
+                    </div>
+                    <div class="post-footer">
+                        <span class="upload-type">Image upload</span>
+                        <span class="upload-date">11-04-2016</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+
+        <div class="load-more-container">
+            <button class="load-more-btn">LOAD MORE</button>
+        </div>
+    </main>
+
+
+    <div class="decorative-blob">
+        <img src="images/wave2.png" alt="Decorative blob">
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
